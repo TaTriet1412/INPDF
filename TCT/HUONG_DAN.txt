@@ -1,0 +1,49 @@
+TCT - TRICH CHI TIET AUTOCAD (TIENG VIET / ENGLISH)
+===================================================
+
+1. CAC FILE TRONG THU MUC TCT
+   - TCT.lsp       : chuong trinh chinh (AutoLISP, bat buoc)
+   - TCT.dcl       : giao dien hop thoai (dat cung thu muc voi TCT.lsp, bat buoc)
+   - HUONG_DAN.txt : file huong dan nay
+
+   Yeu cau: AutoCAD ban day du tu 2010 tro len (khong ho tro AutoCAD LT).
+   Giao dien TCT.dcl duoc ma hoa chuan \U+XXXX (thuan ASCII) nen hien thi
+   tieng Viet co dau khong bi loi font tren moi phien ban AutoCAD.
+
+2. NAP CHUONG TRINH
+   - Trong AutoCAD go APPLOAD -> chon TCT.lsp -> bam Load.
+   - Muon tu nap moi lan mo CAD: trong APPLOAD bam "Contents..." (Startup Suite)
+     -> Add -> chon TCT.lsp.
+   - Lan dau chay, neu chua them thu muc TCT vao Support File Search Path,
+     chuong trinh se hoi vi tri file TCT.dcl va tu them thu muc vao Support Path.
+
+3. CACH SU DUNG: go lenh TCT
+   Hop thoai TCT gom cac muc:
+   - Ngon ngu / Language: bam chon "Tieng Viet" hoac "English" de doi ngay.
+   - Muc 1 - Vung can trich & bien dang:
+       + Hinh chu nhat: chon 2 goc doi dien cua vung trich.
+       + Hinh tron: chon tam va nhap ban kinh (hoac keo chuot chon diem tren duong tron).
+       + Tuy chon giu lai khung vien bao quanh chi tiet sau khi trich.
+   - Muc 2 - Ti le Scale chi tiet:
+       + Nhap he so scale k > 0 hoac bam nut chon nhanh (1x, 2x, 3x, 5x, 10x).
+       + Vi du: vung trich 100x200, nhap k = 2 -> chi tiet hien thi 200x400.
+   - Muc 3 - Dim theo ti le sau khi trich chi tiet (Co / Khong):
+       + Chon "Co": chuong trinh tu tao va kich hoat DimStyle ten TCT_x<k>
+         co DIMLFAC = 1/k (vi du k=2 -> DIMLFAC = 0.5) de khi do tren chi tiet
+         da phong to 200x400 van hien dung kich thuoc that 100 va 200.
+       + Ngay sau khi dat chi tiet xuong, chuong trinh mo vong lap do nhanh
+         (bam 2 diem + vi tri dat duong dim), bam Enter de ket thuc do.
+       + Chon "Khong": chi trich va scale chi tiet, khong tao/chay dim.
+   - Muc 4 - Xuat file chi tiet (.dwg):
+       + Mac dinh xuat vao thu muc "output" nam trong thu muc chua ban ve hien tai
+         (tu tao thu muc output neu chua co).
+       + Bam nut "Chon..." de chon thu muc xuat khac.
+       + Xuat bang WBLOCK (gom Block chi tiet + khung vien + cac dim vua do)
+         va giu nguyen chi tiet tren ban ve hien tai.
+       + Ten file tu tang so cho lan trich tiep theo (ChiTiet_01.dwg -> ChiTiet_02.dwg).
+
+4. GHI CHU
+   - Toan bo lenh duoc gom vao 1 buoc Undo (Ctrl+Z 1 lan la hoan tac het).
+   - Osnap tu dong tat khi tao/cat/scale de khong bi lech va tu bat lai khi dat diem/do dim.
+   - Cai dat duoc luu tai HKCU\Software\TCT_FREE.
+
