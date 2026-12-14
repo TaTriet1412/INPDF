@@ -1,0 +1,36 @@
+AutoCAD,Kien truc,Runtime,DLL,Ghi chu
+2007,x86,framework,DLL/InPdf_2007.dll,Compiled; PlotToFile + C# PDFMerger + FontFixer
+2008,x86,framework,DLL/InPdf_2007.dll,Compiled; PlotToFile + C# PDFMerger + FontFixer
+2008,x64,framework,DLL/InPdf_2008.dll,Compiled; PlotToFile + C# PDFMerger + FontFixer
+2009,x86,framework,DLL/InPdf_2007.dll,Compiled; PlotToFile + C# PDFMerger + FontFixer
+2009,x64,framework,DLL/InPdf_2008.dll,Compiled; PlotToFile + C# PDFMerger + FontFixer
+2010,x86,framework,DLL/InPdf_2010.dll,Compiled; ASCII ANSI + native PUBLISH + UCS + FontFixer
+2010,x64,framework,DLL/InPdf_2010.dll,Compiled; ASCII ANSI + native PUBLISH + UCS + FontFixer
+2011,x86,framework,DLL/InPdf_2011.dll,Compiled; ASCII ANSI + native PUBLISH + UCS + FontFixer
+2011,x64,framework,DLL/InPdf_2011.dll,Compiled; ASCII ANSI + native PUBLISH + UCS + FontFixer
+2012,x86,framework,DLL/InPdf_2011.dll,Compiled; ASCII ANSI + native PUBLISH + UCS + FontFixer
+2012,x64,framework,DLL/InPdf_2011.dll,Compiled; ASCII ANSI + native PUBLISH + UCS + FontFixer
+2013,x86,framework,DLL/InPdf_2013.dll,Compiled; ASCII ANSI + native PUBLISH + UCS + FontFixer
+2013,x64,framework,DLL/InPdf_2013.dll,Compiled; ASCII ANSI + native PUBLISH + UCS + FontFixer
+2014,x86,framework,DLL/InPdf_2013.dll,Compiled; ASCII ANSI + native PUBLISH + UCS + FontFixer
+2014,x64,framework,DLL/InPdf_2013.dll,Compiled; ASCII ANSI + native PUBLISH + UCS + FontFixer
+2015,x86,framework,DLL/InPdf_2015.dll,Compiled; ASCII ANSI + native PUBLISH + UCS + FontFixer
+2015,x64,framework,DLL/InPdf_2015.dll,Compiled; ASCII ANSI + native PUBLISH + UCS + FontFixer
+2016,x86,framework,DLL/InPdf_2015.dll,Compiled; ASCII ANSI + native PUBLISH + UCS + FontFixer
+2016,x64,framework,DLL/InPdf_2015.dll,Compiled; ASCII ANSI + native PUBLISH + UCS + FontFixer
+2017,x86,framework,DLL/InPdf_2017.dll,Compiled; ASCII ANSI + native PUBLISH + UCS + FontFixer
+2017,x64,framework,DLL/InPdf_2017.dll,Compiled; ASCII ANSI + native PUBLISH + UCS + FontFixer
+2018,x86,framework,DLL/InPdf_2018.dll,Compiled; ASCII ANSI + native PUBLISH + UCS + FontFixer
+2018,x64,framework,DLL/InPdf_2018.dll,Compiled; ASCII ANSI + native PUBLISH + UCS + FontFixer
+2019,x86,framework,DLL/InPdf_2019.dll,Compiled; ASCII ANSI + native PUBLISH + UCS + FontFixer
+2019,x64,framework,DLL/InPdf_2019.dll,Compiled; ASCII ANSI + native PUBLISH + UCS + FontFixer
+2020,x64,framework,DLL/InPdf_2019.dll,Compiled; ASCII ANSI + native PUBLISH + UCS + FontFixer
+2021,x64,framework,DLL/InPdf_2021.dll,Compiled; UTF-8 + native PUBLISH + UCS + FontFixer
+2022,x64,framework,DLL/InPdf_2021.dll,Compiled; UTF-8 + native PUBLISH + UCS + FontFixer
+2023,x64,framework,DLL/InPdf_2021.dll,Compiled; UTF-8 + native PUBLISH + UCS + FontFixer
+2024,x64,framework,DLL/InPdf_2021.dll,Compiled; UTF-8 + native PUBLISH + UCS + FontFixer
+2025,x64,net8,DLL/InPdf_2025.dll,Compiled; UTF-8 + native PUBLISH + UCS + FontFixer
+2025,x64,net10,DLL/InPdf_2025_net10.dll,Compiled; UTF-8 + native PUBLISH + UCS + FontFixer
+2026,x64,net8,DLL/InPdf_2026.dll,Compiled; UTF-8 + native PUBLISH + UCS + FontFixer
+2026,x64,net10,DLL/InPdf_2026_net10.dll,Compiled; UTF-8 + native PUBLISH + UCS + FontFixer
+2027,x64,net10,DLL/InPdf_2027.dll,Compiled; UTF-8 + native PUBLISH + UCS + FontFixer

@@ -1,0 +1,22 @@
+INPDF - IN TU DONG GOP PDF AUTOCAD (2007 - 2027 | 32-bit & 64-bit)
+Lenh mo hop thoai in PDF  : INPDF
+Lenh nhap ma ban quyen    : INPDF_KEY
+
+1. CAI DAT 1 LAN, TU NAP MOI KHI MO CAD
+   - Giai nen TOAN BO file INPDF_SETUP.zip vao mot thu muc tren may.
+   - Dong tat ca AutoCAD dang mo.
+   - Nhap dup INSTALL.cmd va chap nhan quyen Administrator (UAC).
+   - Chon phien ban AutoCAD can cai (2007 -> 2027) roi nhan Enter.
+   - Mo AutoCAD, go lenh INPDF de su dung.
+
+2. CHE DO DUNG THU 10 LUOT IN PDF & KICH HOAT VINH VIEN
+   - Lan dau cai dat duoc dung thu mien phi 10 luot in PDF hoan thanh.
+   - Neu ban bam Huy, Esc hoac chua xuat ra file PDF thi KHONG bi tru luot in.
+   - De kich hoat ban quyen vinh vien theo may:
+     + Go lenh INPDF_KEY trong AutoCAD (hoac bam nut "Ban quyen..." trong hop thoai INPDF).
+     + Bam nut "Copy Ma may" va gui ma nay cho LISPHUB (Zalo / SDT: 0985148969).
+     + Nhan Ma kich hoat (dang IP1....) hoac file .lic -> dan vao hop thoai va bam "Kich hoat" (hoac "Nap file .lic...").
+   - Luu y: 1 ma ban quyen dung chung cho TAT CA cac phien ban AutoCAD 2007-2027 tren cung 1 may.
+
+3. GO CAI DAT
+   - Dong tat ca AutoCAD, chay UNINSTALL.cmd va chap nhan UAC, chon ban CAD can go.

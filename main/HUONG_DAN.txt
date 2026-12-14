@@ -1,0 +1,37 @@
+INPDF (BẢN VIẾT LẠI - KHÔNG GIỚI HẠN LƯỢT IN)
+=============================================
+Gồm 2 file, đặt CÙNG một thư mục:
+  - INPDF.lsp : chương trình (AutoLISP)
+  - INPDF.dcl : giao diện hộp thoại
+
+Yêu cầu: AutoCAD 2010 trở lên (khuyên dùng 2021+ để hiển thị tiếng Việt có dấu).
+
+1. NẠP CHƯƠNG TRÌNH
+   - Trong AutoCAD gõ APPLOAD -> chọn INPDF.lsp -> Load.
+   - Muốn tự nạp mỗi lần mở CAD: trong APPLOAD bấm "Contents..." (Startup Suite) -> Add -> INPDF.lsp.
+   - Nên thêm thư mục này vào Options > Files > Support File Search Path
+     (và Trusted Locations với CAD 2014+). Nếu không, lần đầu chạy chương trình
+     sẽ hỏi vị trí INPDF.dcl và tự thêm vào Support Path.
+
+2. SỬ DỤNG: gõ lệnh INPDF
+   Mục 1 - Phạm vi in:
+     1. Quét chọn: chọn khung mẫu, rồi quét vùng chứa các khung cần in.
+     2. In toàn bộ khung giống khung mẫu trong tab hiện hành (Model hoặc Layout).
+     3. In toàn bộ khung giống khung mẫu trong TẤT CẢ Layout (theo thứ tự tab).
+     Khung mẫu: Block (nhận cả dynamic block theo tên gốc) hoặc Polyline kín
+     (khớp theo Layer + tỉ lệ cạnh).
+   Mục 2 - Máy in / khổ giấy / CTB / xoay giấy (tự động theo chiều khung).
+   Mục 3 - Thứ tự trang: theo hàng ngang hoặc cột dọc, hoặc bấm chuột lần lượt
+           từng khung (chỉ áp dụng cho chế độ 1).
+   Mục 4 - Bìa (chọn riêng 1 khung, đưa lên trang đầu), gộp 1 file PDF,
+           giữ lại file từng trang (lưu vào thư mục <TênFile>_TungTrang),
+           tự mở kết quả.
+
+3. GHI CHÚ KỸ THUẬT
+   - Gộp PDF dùng lệnh PUBLISH gốc của AutoCAD (file .dsd tạm trong TEMP),
+     bản vẽ cần được lưu ít nhất 1 lần (có tên file).
+   - Mỗi khung được tạo 1 Page Setup tạm tên INPDF_Pxxx, xóa ngay sau khi in.
+   - In từng trang dùng Plot.PlotToFile; thiết lập in của Layout được khôi phục lại.
+   - Nếu gộp không thành công, chương trình tự chuyển sang in từng file riêng.
+   - Cài đặt lần trước được lưu ở HKCU\Software\INPDF_FREE.
+

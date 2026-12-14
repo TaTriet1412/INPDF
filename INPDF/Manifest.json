@@ -1,0 +1,278 @@
+{
+    "Format":  1,
+    "Command":  "INPDF",
+    "Targets":  [
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x86",
+                        "Year":  2007,
+                        "Payload":  "DLL/InPdf_2007.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x86",
+                        "Year":  2008,
+                        "Payload":  "DLL/InPdf_2007.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x64",
+                        "Year":  2008,
+                        "Payload":  "DLL/InPdf_2008.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x86",
+                        "Year":  2009,
+                        "Payload":  "DLL/InPdf_2007.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x64",
+                        "Year":  2009,
+                        "Payload":  "DLL/InPdf_2008.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x86",
+                        "Year":  2010,
+                        "Payload":  "DLL/InPdf_2010.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x64",
+                        "Year":  2010,
+                        "Payload":  "DLL/InPdf_2010.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x86",
+                        "Year":  2011,
+                        "Payload":  "DLL/InPdf_2011.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x64",
+                        "Year":  2011,
+                        "Payload":  "DLL/InPdf_2011.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x86",
+                        "Year":  2012,
+                        "Payload":  "DLL/InPdf_2011.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x64",
+                        "Year":  2012,
+                        "Payload":  "DLL/InPdf_2011.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x86",
+                        "Year":  2013,
+                        "Payload":  "DLL/InPdf_2013.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x64",
+                        "Year":  2013,
+                        "Payload":  "DLL/InPdf_2013.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x86",
+                        "Year":  2014,
+                        "Payload":  "DLL/InPdf_2013.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x64",
+                        "Year":  2014,
+                        "Payload":  "DLL/InPdf_2013.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x86",
+                        "Year":  2015,
+                        "Payload":  "DLL/InPdf_2015.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x64",
+                        "Year":  2015,
+                        "Payload":  "DLL/InPdf_2015.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x86",
+                        "Year":  2016,
+                        "Payload":  "DLL/InPdf_2015.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x64",
+                        "Year":  2016,
+                        "Payload":  "DLL/InPdf_2015.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x86",
+                        "Year":  2017,
+                        "Payload":  "DLL/InPdf_2017.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x64",
+                        "Year":  2017,
+                        "Payload":  "DLL/InPdf_2017.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x86",
+                        "Year":  2018,
+                        "Payload":  "DLL/InPdf_2018.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x64",
+                        "Year":  2018,
+                        "Payload":  "DLL/InPdf_2018.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x86",
+                        "Year":  2019,
+                        "Payload":  "DLL/InPdf_2019.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x64",
+                        "Year":  2019,
+                        "Payload":  "DLL/InPdf_2019.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x64",
+                        "Year":  2020,
+                        "Payload":  "DLL/InPdf_2019.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x64",
+                        "Year":  2021,
+                        "Payload":  "DLL/InPdf_2021.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x64",
+                        "Year":  2022,
+                        "Payload":  "DLL/InPdf_2021.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x64",
+                        "Year":  2023,
+                        "Payload":  "DLL/InPdf_2021.dll"
+                    },
+                    {
+                        "Runtime":  "framework",
+                        "Arch":  "x64",
+                        "Year":  2024,
+                        "Payload":  "DLL/InPdf_2021.dll"
+                    },
+                    {
+                        "Runtime":  "net8",
+                        "Arch":  "x64",
+                        "Year":  2025,
+                        "Payload":  "DLL/InPdf_2025.dll"
+                    },
+                    {
+                        "Runtime":  "net10",
+                        "Arch":  "x64",
+                        "Year":  2025,
+                        "Payload":  "DLL/InPdf_2025_net10.dll"
+                    },
+                    {
+                        "Runtime":  "net8",
+                        "Arch":  "x64",
+                        "Year":  2026,
+                        "Payload":  "DLL/InPdf_2026.dll"
+                    },
+                    {
+                        "Runtime":  "net10",
+                        "Arch":  "x64",
+                        "Year":  2026,
+                        "Payload":  "DLL/InPdf_2026_net10.dll"
+                    },
+                    {
+                        "Runtime":  "net10",
+                        "Arch":  "x64",
+                        "Year":  2027,
+                        "Payload":  "DLL/InPdf_2027.dll"
+                    }
+                ],
+    "Files":  [
+                  {
+                      "SHA256":  "c51441ef91dd616c7b25ebba47e660ec73d06560a5af1ab29b0e955d9a8efec6",
+                      "Path":  "DLL/InPdf_2007.dll"
+                  },
+                  {
+                      "SHA256":  "9c4a62da2cfaa0a28ec398e85239128c84e34be5b9153497f514e3dc3e9f01bb",
+                      "Path":  "DLL/InPdf_2008.dll"
+                  },
+                  {
+                      "SHA256":  "caab1fce8f217abe8bb56361ec1663550a53353720ec5b048c190b544a88c5d6",
+                      "Path":  "DLL/InPdf_2010.dll"
+                  },
+                  {
+                      "SHA256":  "3c74328a3fd3c1aaa400f1e1d9f93079b68a895f1fb97a53610745ed5b2b2a77",
+                      "Path":  "DLL/InPdf_2011.dll"
+                  },
+                  {
+                      "SHA256":  "7e3c38f03a0dd150b8388eeed91983285c88e19d40699288431c80307f817fda",
+                      "Path":  "DLL/InPdf_2013.dll"
+                  },
+                  {
+                      "SHA256":  "493d05709cf60164c7548bb6cbd1c9d4529d98ead103ce0e97fc24c9f93f6fdf",
+                      "Path":  "DLL/InPdf_2015.dll"
+                  },
+                  {
+                      "SHA256":  "6bd73cd65a626f279e658b64927084a152aafa6b2089d55ea1c84d0c166d4e4f",
+                      "Path":  "DLL/InPdf_2017.dll"
+                  },
+                  {
+                      "SHA256":  "c747a721af789c6072fd2217e5c0d84f68d4bb50e8e6fbecf438b60164cc79f1",
+                      "Path":  "DLL/InPdf_2018.dll"
+                  },
+                  {
+                      "SHA256":  "d75f40f1b62b00c3afe297617635aa0932bff4859b9f4b1cef3a150e760d867c",
+                      "Path":  "DLL/InPdf_2019.dll"
+                  },
+                  {
+                      "SHA256":  "ec0cc58ba89dbb5d07705fc58ee4a5300c052ebf933ef1283f0e8d930323c1d2",
+                      "Path":  "DLL/InPdf_2021.dll"
+                  },
+                  {
+                      "SHA256":  "58d9382145ef53d1264bc13fac3e20f47bf07f79fb50e23d0979a0e40b29e999",
+                      "Path":  "DLL/InPdf_2025.dll"
+                  },
+                  {
+                      "SHA256":  "71b2dd07f1117931be4a81983f0689106cae7d8fc1cf3946e605b2d60c122704",
+                      "Path":  "DLL/InPdf_2025_net10.dll"
+                  },
+                  {
+                      "SHA256":  "859e347dcac019b0bc3fddb8044009a039da55a0090ae217e67df66dde1cccdf",
+                      "Path":  "DLL/InPdf_2026.dll"
+                  },
+                  {
+                      "SHA256":  "7c599e5fc3c0533186853e1cf563d013a75b29da26c64c4a635cd5efca32eaba",
+                      "Path":  "DLL/InPdf_2026_net10.dll"
+                  },
+                  {
+                      "SHA256":  "cc0cad971e017ce8d56debdf1e8d28015fc261eef2967488ec4a1a21dd3b39d0",
+                      "Path":  "DLL/InPdf_2027.dll"
+                  }
+              ]
+}
