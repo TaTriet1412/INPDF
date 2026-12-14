@@ -28,12 +28,19 @@ TCT - TRICH CHI TIET AUTOCAD (TIENG VIET / ENGLISH)
        + Nhap he so scale k > 0 hoac bam nut chon nhanh (1x, 2x, 3x, 5x, 10x).
        + Vi du: vung trich 100x200, nhap k = 2 -> chi tiet hien thi 200x400.
    - Muc 3 - Dim theo ti le sau khi trich chi tiet (Co / Khong):
-       + Chon "Co": chuong trinh tu tao va kich hoat DimStyle ten TCT_x<k>
-         co DIMLFAC = 1/k (vi du k=2 -> DIMLFAC = 0.5) de khi do tren chi tiet
-         da phong to 200x400 van hien dung kich thuoc that 100 va 200.
-       + Ngay sau khi dat chi tiet xuong, chuong trinh mo vong lap do nhanh
-         (bam 2 diem + vi tri dat duong dim), bam Enter de ket thuc do.
-       + Chon "Khong": chi trich va scale chi tiet, khong tao/chay dim.
+       + Chon "Co":
+           1) Tu dong loai bo toan bo doi tuong DIMENSION cu ra khoi chi tiet
+              duoc trich (dim tren ban ve goc van giu nguyen khong bi xoa).
+           2) Giu nguyen 100% kieu mau DimStyle hien hanh (co chu, mui ten,
+              duong giong khong doi), chi tam dieu chinh DIMLFAC = base / k
+              (vi du k=2 -> DIMLFAC = 0.5) de gia tri do tren chi tiet phong to
+              van hien dung kich thuoc that (100x200).
+           3) Mo vong lap do nhanh ngay tren chi tiet vua dat: bam 2 diem +
+              vi tri dat duong dim (go A de do xien DIMALIGNED, go L de do thang
+              DIMLINEAR, bam Enter de ket thuc do).
+           4) Tu dong khoi phuc lai DIMLFAC goc sau khi do xong de khong anh huong
+              ban ve chinh; cac dim vua do van luu cung gia tri dung theo ti le.
+       + Chon "Khong": giu nguyen vung quet, chi trich va scale chi tiet.
    - Muc 4 - Xuat file chi tiet (.dwg):
        + Mac dinh xuat vao thu muc "output" nam trong thu muc chua ban ve hien tai
          (tu tao thu muc output neu chua co).

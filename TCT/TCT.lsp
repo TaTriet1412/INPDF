@@ -4,7 +4,8 @@
 ;;;  Chuc nang:
 ;;;    - Chon vung trich theo bien dang Hinh chu nhat hoac Hinh tron
 ;;;    - Scale chi tiet dung ti le k (VD: k=2 -> 100x200 thanh 200x400)
-;;;    - Tao DimStyle theo ti le (DIMLFAC = 1/k) de do dung kich thuoc that
+;;;    - Loai bo dim cu trong chi tiet duoc trich, dim lai theo ti le 1/k
+;;;      (giu nguyen kieu mau DimStyle hien hanh, chi doi gia tri do)
 ;;;    - Xuat chi tiet ra file .dwg vao thu muc output mac dinh hoac tuy chon
 ;;; =====================================================================
 (vl-load-com)
@@ -26,10 +27,11 @@
     (c-cr      . "\nNhap ban kinh hoac keo chon diem tren duong tron: ")
     (c-empty   . "\nKhong co doi tuong nao trong vung chon.")
     (c-move    . "\nChon vi tri dat chi tiet da trich: ")
-    (c-diminfo . "\nDa kich hoat DimStyle: ")
-    (c-dim1    . "\n[DIM] Chon diem goc thu nhat <Enter de ket thuc do>: ")
-    (c-dim2    . "\n[DIM] Chon diem goc thu hai: ")
+    (c-diminfo . "\nDa loai bo dim cu trong chi tiet. Giu nguyen DimStyle hien tai, DIMLFAC = ")
+    (c-dim1    . "\n[DIM] Chon diem 1 de do [A=Do xien / L=Do thang] <Enter ket thuc>: ")
+    (c-dim2    . "\n[DIM] Chon diem 2: ")
     (c-dimloc  . "\n[DIM] Chon vi tri dat duong kich thuoc: ")
+    (c-dimmode . "\n[DIM] Che do do: ")
     (c-expok   . "\nDa xuat file chi tiet: ")
     (c-expfail . "\nKhong xuat duoc file (file co the dang mo): ")
     (c-done    . "\nHOAN THANH trich chi tiet (Scale = ")
@@ -48,10 +50,11 @@
     (c-cr      . "\nSpecify radius or pick a point on the circle: ")
     (c-empty   . "\nNo objects found inside the selected region.")
     (c-move    . "\nSpecify placement point for the extracted detail: ")
-    (c-diminfo . "\nActivated DimStyle: ")
-    (c-dim1    . "\n[DIM] Pick first extension line origin <Enter to finish>: ")
-    (c-dim2    . "\n[DIM] Pick second extension line origin: ")
+    (c-diminfo . "\nRemoved old dims in detail. Keeping current DimStyle, DIMLFAC = ")
+    (c-dim1    . "\n[DIM] Pick first point [A=Aligned / L=Linear] <Enter to finish>: ")
+    (c-dim2    . "\n[DIM] Pick second point: ")
     (c-dimloc  . "\n[DIM] Specify dimension line location: ")
+    (c-dimmode . "\n[DIM] Dim mode: ")
     (c-expok   . "\nExported detail file: ")
     (c-expfail . "\nCannot export file (it may be open): ")
     (c-done    . "\nDONE extracting detail (Scale = ")
@@ -197,18 +200,11 @@
 )
 
 ;;; ---------------------------------------------------------------------
-;;; Tao & kich hoat DimStyle theo ti le (DIMLFAC = 1 / scale)
+;;; Tinh he so DIMLFAC moi theo ti le scale (giu nguyen kieu mau DimStyle)
 ;;; ---------------------------------------------------------------------
-(defun tct:setup-dimstyle (k / dsname lfac)
-  (setq lfac   (/ 1.0 k)
-        dsname (strcat "TCT_x" (tct:fmt-scale k)))
-  (setvar "DIMLFAC" lfac)
-  (if (tblsearch "DIMSTYLE" dsname)
-    (vl-cmdf "_.-DIMSTYLE" "_Save" dsname "_Yes")
-    (vl-cmdf "_.-DIMSTYLE" "_Save" dsname)
-  )
-  (vl-cmdf "_.-DIMSTYLE" "_Restore" dsname)
-  dsname
+(defun tct:calc-lfac (oldlfac k / base)
+  (setq base (if (and oldlfac (> oldlfac 0.0)) oldlfac 1.0))
+  (/ base k)
 )
 
 ;;; ---------------------------------------------------------------------
@@ -338,10 +334,15 @@
 ;;; ---------------------------------------------------------------------
 ;;; Thuc thi trich chi tiet
 ;;; ---------------------------------------------------------------------
-(defun tct:run (/ k oldos p1 p2 pc r pts ss basept clipent blk frameent
-                  ssmove dsname lastent e pt1 pt2 ssout folder outfile inspt)
-  (setq k (atof *tct-scale*))
-  (setq oldos (getvar "OSMODE"))
+(defun tct:run (/ k oldos oldlfac newlfac flt p1 p2 pc r pts ss basept clipent
+                  blk frameent ssmove lastent e dimcmd pt1 pt2 ssout folder outfile inspt)
+  (setq k       (atof *tct-scale*)
+        oldos   (getvar "OSMODE")
+        oldlfac (getvar "DIMLFAC")
+        ;; Neu bat Dim lai: loai bo cac DIMENSION cu ra khoi chi tiet duoc trich
+        flt     (if (= *tct-usedim* "dim_yes")
+                  '((-4 . "<NOT") (0 . "DIMENSION") (-4 . "NOT>"))
+                  nil))
 
   ;; 1. Chon vung can trich theo bien dang
   (if (= *tct-shape* "circle")
@@ -352,7 +353,7 @@
         (progn
           (setq pts (tct:circle-pts pc r 64)
                 basept (list (car pc) (cadr pc) 0.0)
-                ss (ssget "_CP" pts))
+                ss (if flt (ssget "_CP" pts flt) (ssget "_CP" pts)))
         )
       )
     )
@@ -364,7 +365,7 @@
           (setq basept (list (* 0.5 (+ (car p1) (car p2)))
                              (* 0.5 (+ (cadr p1) (cadr p2)))
                              0.0)
-                ss (ssget "_C" p1 p2))
+                ss (if flt (ssget "_C" p1 p2 flt) (ssget "_C" p1 p2)))
         )
       )
     )
@@ -405,31 +406,51 @@
         (entdel clipent)
       )
 
-      ;; 4. Bat lai Osnap, di chuyen chi tiet den vi tri dat
+      ;; 4. Bat lai Osnap, di chuyen chi tiet den vi tri dat (dung command + pause on dinh)
       (setvar "OSMODE" oldos)
       (setq ssmove (ssadd blk))
       (if frameent (ssadd frameent ssmove))
       (princ (tct:t 'c-move))
-      (vl-cmdf "_.MOVE" ssmove "" basept PAUSE)
+      (command "_.MOVE" ssmove "" basept pause)
+      (while (> (getvar "CMDACTIVE") 0) (command pause))
 
       ;; Gom tap doi tuong xuat file (Block + khung vien)
       (setq ssout (ssadd blk))
       (if frameent (ssadd frameent ssout))
 
-      ;; 5. Dim theo ti le sau khi trich (neu chon Co)
+      ;; 5. Dim lai theo ti le (giu nguyen DimStyle hien tai, chi doi DIMLFAC = base / k)
       (if (= *tct-usedim* "dim_yes")
         (progn
-          (setq dsname (tct:setup-dimstyle k))
-          (princ (strcat (tct:t 'c-diminfo) dsname " (DIMLFAC=" (rtos (/ 1.0 k) 2 4) ")"))
+          (setq newlfac (tct:calc-lfac oldlfac k)
+                dimcmd  "_.DIMLINEAR")
+          (setvar "DIMLFAC" newlfac)
+          (princ (strcat (tct:t 'c-diminfo) (rtos newlfac 2 4)
+                         " (" (getvar "DIMSTYLE") ")"))
           (setq lastent (entlast))
-          (while (setq pt1 (getpoint (tct:t 'c-dim1)))
-            (if (setq pt2 (getpoint pt1 (tct:t 'c-dim2)))
-              (progn
-                (princ (tct:t 'c-dimloc))
-                (vl-cmdf "_.DIMLINEAR" pt1 pt2 PAUSE)
-              )
+          (setq pt1 t)
+          (while pt1
+            (initget "A L")
+            (setq pt1 (getpoint (tct:t 'c-dim1)))
+            (cond
+              ((null pt1) nil)
+              ((= pt1 "A")
+               (setq dimcmd "_.DIMALIGNED")
+               (princ (strcat (tct:t 'c-dimmode) "DIMALIGNED")))
+              ((= pt1 "L")
+               (setq dimcmd "_.DIMLINEAR")
+               (princ (strcat (tct:t 'c-dimmode) "DIMLINEAR")))
+              (t
+               (if (setq pt2 (getpoint pt1 (tct:t 'c-dim2)))
+                 (progn
+                   (princ (tct:t 'c-dimloc))
+                   (command dimcmd pt1 pt2 pause)
+                   (while (> (getvar "CMDACTIVE") 0) (command pause))
+                 )
+               ))
             )
           )
+          ;; Khoi phuc lai DIMLFAC goc de khong anh huong ban ve chinh
+          (setvar "DIMLFAC" oldlfac)
           ;; Them cac duong dim vua do vao tap xuat file
           (setq e (entnext lastent))
           (while e
@@ -483,7 +504,7 @@
   (setq *tct-doc* (vla-get-ActiveDocument (vlax-get-acad-object))
         *tct-pos* nil)
   (setq oldvars (mapcar '(lambda (v) (cons v (getvar v)))
-                        '("CMDECHO" "OSMODE" "FILEDIA" "EXPERT")))
+                        '("CMDECHO" "OSMODE" "FILEDIA" "EXPERT" "DIMLFAC")))
   (setq olderr *error*)
   (defun *error* (msg)
     (if (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*,*EXIT*"))

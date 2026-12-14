@@ -45,10 +45,10 @@ tct_vi : dialog {
     label = "3. Dim theo t\U+1EC9 l\U+1EC7 sau khi tr\U+00EDch chi ti\U+1EBFt";
     : radio_row {
       key = "usedim";
-      : radio_button { key = "dim_yes"; label = "C\U+00F3 (t\U+1EA1o DimStyle theo t\U+1EC9 l\U+1EC7 1/k v\U+00E0 \U+0111o ngay)"; }
+      : radio_button { key = "dim_yes"; label = "C\U+00F3 (x\U+00F3a dim c\U+0169 trong chi ti\U+1EBFt & dim l\U+1EA1i theo t\U+1EC9 l\U+1EC7)"; }
       : radio_button { key = "dim_no";  label = "Kh\U+00F4ng"; }
     }
-    : text { key = "diminfo"; label = "K\U+00EDch th\U+01B0\U+1EDBc \U+0111o tr\U+00EAn chi ti\U+1EBFt scale v\U+1EABn gi\U+1EEF \U+0111\U+00FAng gi\U+00E1 tr\U+1ECB th\U+1EADt."; }
+    : text { key = "diminfo"; label = "Gi\U+1EEF nguy\U+00EAn ki\U+1EC3u m\U+1EABu Dim hi\U+1EC7n t\U+1EA1i, ch\U+1EC9 \U+0111\U+1ED5i gi\U+00E1 tr\U+1ECB \U+0111o theo t\U+1EC9 l\U+1EC7 1/k."; }
   }
 
   : boxed_column {
@@ -118,10 +118,10 @@ tct_en : dialog {
     label = "3. Scale-adjusted dimensioning after extraction";
     : radio_row {
       key = "usedim";
-      : radio_button { key = "dim_yes"; label = "Yes (create 1/k DimStyle & dim now)"; }
+      : radio_button { key = "dim_yes"; label = "Yes (remove old dims in detail & re-dim by scale)"; }
       : radio_button { key = "dim_no";  label = "No"; }
     }
-    : text { key = "diminfo"; label = "Dimensions measured on the scaled detail keep true values."; }
+    : text { key = "diminfo"; label = "Keeps current DimStyle unchanged, only adjusts dim values by 1/k."; }
   }
 
   : boxed_column {
