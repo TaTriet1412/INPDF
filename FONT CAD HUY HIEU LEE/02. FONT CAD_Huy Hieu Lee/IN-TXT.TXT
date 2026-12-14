@@ -1,0 +1,10 @@
+^C^C(if (not appload1) (load "appload1.lsp")) appload1 
+^C^C(if (not PLT1)(arxload "In003.arx")) Plt1 
+^C^C(setq func 1) (if (not dt03) (load "dt03.lsp")) dt03 
+^C^C(setq func 2) (if (not dt03) (load "dt03.lsp")) dt03
+^C^C(setq func 3) (if (not dt03) (load "dt03.lsp")) dt03 
+^C^C(setq dt_str " S/2 SOIL EXC : ")(if (not dt)(load "dt.lsp")) dt 
+^C^C(if (not gn) (load "kcngang.lsp")) gn 
+^C^C(if (not dung) (load "dung.lsp")) dung 
+^C^C(if (not Hucom006) (load "Hucom006.lsp")) HcM
+^C^C(setq duc_str " tong : ")(if (not duc)(load "duc.lsp")) duc

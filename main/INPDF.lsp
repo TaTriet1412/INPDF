@@ -1,12 +1,92 @@
 ;;; =====================================================================
 ;;;  INPDF.lsp  -  In tu dong & gop PDF cho AutoCAD (ban viet lai, khong gioi han)
-;;;  Lenh: INPDF
-;;;  Yeu cau: AutoCAD 2010+ (khuyen dung 2021+ de hien thi tieng Viet co dau)
-;;;  Di kem: INPDF.dcl (dat cung thu muc)
+;;;  Lenh: INPDF          Di kem: INPDF.dcl (dat cung thu muc)
+;;;  Chu tieng Viet duoc ma hoa \U+XXXX (file thuan ASCII) -> khong loi font
+;;;  tren moi ban AutoCAD, khong phu thuoc LISPSYS hay bang ma Windows.
 ;;; =====================================================================
 (vl-load-com)
 
 (setq *inpdf-regkey* "HKEY_CURRENT_USER\\Software\\INPDF_FREE")
+
+;;; ---------------------------------------------------------------------
+;;; Ngon ngu / Language
+;;; ---------------------------------------------------------------------
+(setq *inpdf-vi*
+  '((nosample  . "Chua chon khung")
+    (pline     . "Polyline - Layer: ")
+    (nodcl     . "Khong tim thay INPDF.dcl.\nHay chi duong dan toi file INPDF.dcl (cung thu muc voi INPDF.lsp).")
+    (dclerr    . "Loi nap hop thoai INPDF.")
+    (mkdir     . "Khong tao duoc thu muc:\n")
+    (unsaved   . "Ban ve chua duoc luu nen khong the gop PDF.\nCac trang se duoc in thanh tung file rieng.")
+    (locked    . "Khong ghi de duoc file (co the dang mo):\n")
+    (locked2   . "\nCac trang se duoc in thanh tung file rieng.")
+    (browse    . "Chon thu muc luu PDF")
+    (c-sample  . "\nChon khung ten mau (Block hoac Polyline kin) <Enter de bo qua>: ")
+    (c-sampok  . "\nDa chon mau: ")
+    (c-bad     . "\nDoi tuong khong phai Block hoac Polyline kin, chon lai.")
+    (c-click   . "\nBam chon lan luot tung khung theo thu tu in, Enter de ket thuc.")
+    (c-clickn  . "\nChon khung thu ")
+    (c-clicke  . " <Enter ket thuc>: ")
+    (c-dup     . "\nKhung nay da duoc chon.")
+    (c-window  . "\nQuet chon vung chua cac khung can in: ")
+    (c-cover   . "\nChon khung BIA (Block/Polyline kin) <Enter bo qua>: ")
+    (c-none    . "\nKhong tim thay khung nao de in.")
+    (c-found0  . "\nTim thay ")
+    (c-found   . " khung. Dang tao thiet lap in...")
+    (c-merging . "\nDang gop trang vao: ")
+    (c-mfail   . "\nGop PDF bang PUBLISH khong thanh cong, chuyen sang in tung trang.")
+    (c-page    . "\nIn trang ")
+    (c-done    . "\nHOAN THANH: ")
+    (c-pages   . " trang -> ")
+    (c-err     . "\nLoi: ")
+   )
+)
+(setq *inpdf-en*
+  '((nosample  . "No frame selected")
+    (pline     . "Closed polyline - Layer: ")
+    (nodcl     . "INPDF.dcl not found.\nPlease locate INPDF.dcl (same folder as INPDF.lsp).")
+    (dclerr    . "Cannot load the INPDF dialog.")
+    (mkdir     . "Cannot create folder:\n")
+    (unsaved   . "The drawing has never been saved, so PDF merging is not possible.\nPages will be plotted as separate files.")
+    (locked    . "Cannot overwrite file (it may be open):\n")
+    (locked2   . "\nPages will be plotted as separate files.")
+    (browse    . "Select PDF output folder")
+    (c-sample  . "\nPick sample frame (Block or closed Polyline) <Enter to skip>: ")
+    (c-sampok  . "\nSample: ")
+    (c-bad     . "\nNot a Block or closed Polyline, try again.")
+    (c-click   . "\nPick frames one by one in plot order, Enter to finish.")
+    (c-clickn  . "\nPick frame #")
+    (c-clicke  . " <Enter to finish>: ")
+    (c-dup     . "\nThis frame is already selected.")
+    (c-window  . "\nWindow-select the area containing the frames: ")
+    (c-cover   . "\nPick COVER frame (Block/closed Polyline) <Enter to skip>: ")
+    (c-none    . "\nNo frames found to plot.")
+    (c-found0  . "\nFound ")
+    (c-found   . " frame(s). Creating plot setups...")
+    (c-merging . "\nMerging pages into: ")
+    (c-mfail   . "\nPUBLISH merge failed, plotting single pages instead.")
+    (c-page    . "\nPlotting page ")
+    (c-done    . "\nDONE: ")
+    (c-pages   . " page(s) -> ")
+    (c-err     . "\nError: ")
+   )
+)
+
+(defun inpdf:t (key / r)
+  (setq r (cdr (assoc key (if (= *inpdf-lang* "en") *inpdf-en* *inpdf-vi*))))
+  (if r r "")
+)
+
+;;; Them thu muc vao Support File Search Path cua AutoCAD (de tim font SHX, file DCL)
+(defun inpdf:add-support (dir / acad)
+  (if (and dir (= (type dir) 'STR) (vl-file-directory-p dir))
+    (progn
+      (setq dir (vl-string-right-trim "\\" dir) acad (getenv "ACAD"))
+      (if (not (vl-string-search (strcase dir) (strcase acad)))
+        (setenv "ACAD" (strcat acad ";" dir)))
+    )
+  )
+)
 
 ;;; ---------------------------------------------------------------------
 ;;; Tien ich chung
@@ -144,9 +224,9 @@
 
 (defun inpdf:sample-text (s)
   (cond
-    ((null s) "Chưa chọn khung")
+    ((null s) (inpdf:t 'nosample))
     ((= (car s) "BLOCK") (strcat "Block: " (cadr s)))
-    (t (strcat "Polyline kín - Layer: " (caddr s)))
+    (t (strcat (inpdf:t 'pline) (caddr s)))
   )
 )
 
@@ -285,6 +365,7 @@
         *inpdf-merge* (inpdf:get "merge" "1")
         *inpdf-keep*  (inpdf:get "keep"  "0")
         *inpdf-open*  (inpdf:get "open"  "1")
+        *inpdf-lang*  (inpdf:get "lang"  "vi")
   )
   (if (/= *inpdf-lastdwg* (strcat (getvar "DWGPREFIX") (getvar "DWGNAME")))
     (setq *inpdf-lastdwg* (strcat (getvar "DWGPREFIX") (getvar "DWGNAME"))
@@ -300,7 +381,7 @@
   (inpdf:put "rot" *inpdf-rot*)     (inpdf:put "order" *inpdf-order*)
   (inpdf:put "click" *inpdf-click*) (inpdf:put "cover" *inpdf-cover*)
   (inpdf:put "merge" *inpdf-merge*) (inpdf:put "keep" *inpdf-keep*)
-  (inpdf:put "open" *inpdf-open*)
+  (inpdf:put "open" *inpdf-open*)   (inpdf:put "lang" *inpdf-lang*)
 )
 
 ;;; ---------------------------------------------------------------------
@@ -316,15 +397,13 @@
   )
   (if (null f)
     (progn
-      (alert "Khong tim thay INPDF.dcl.\nHay chi duong dan toi file INPDF.dcl (cung thu muc voi INPDF.lsp).")
+      (alert (inpdf:t 'nodcl))
       (setq f (getfiled "Chon file INPDF.dcl" "INPDF.dcl" "dcl" 0))
       (if f
         (progn
           (inpdf:put "dclpath" f)
           ;; them thu muc vao Support path de lan sau tu tim thay
-          (if (not (vl-string-search (strcase (vl-filename-directory f)) (strcase (getenv "ACAD"))))
-            (setenv "ACAD" (strcat (getenv "ACAD") ";" (vl-filename-directory f)))
-          )
+          (inpdf:add-support (vl-filename-directory f))
         )
       )
     )
@@ -376,7 +455,7 @@
   (if sh
     (progn
       (setq f (vl-catch-all-apply 'vlax-invoke-method
-                (list sh 'BrowseForFolder 0 "Chọn thư mục lưu PDF" 81)))
+                (list sh 'BrowseForFolder 0 (inpdf:t 'browse) 81)))
       (if (and f (not (vl-catch-all-error-p f)))
         (progn
           (setq p (vl-catch-all-apply
@@ -391,8 +470,9 @@
 )
 
 (defun inpdf:init-tiles ()
+  (set_tile "lang" *inpdf-lang*)
   (set_tile "mode" *inpdf-mode*)
-  (set_tile "picktxt" (inpdf:sample-text *inpdf-sample*))
+  (if *inpdf-sample* (set_tile "picktxt" (inpdf:sample-text *inpdf-sample*)))
   (inpdf:fill "dev" *inpdf-devlist* (vl-position *inpdf-dev* *inpdf-devlist*))
   (if (not (member *inpdf-dev* *inpdf-devlist*)) (setq *inpdf-dev* (car *inpdf-devlist*)))
   (inpdf:fill-media)
@@ -412,7 +492,9 @@
   (action_tile "merge" "(inpdf:update-modes)")
   (action_tile "browse"
     "(if (setq tmp (inpdf:browse)) (set_tile \"folder\" tmp))")
-  (action_tile "pick" "(inpdf:read-tiles) (done_dialog 2)")
+  (action_tile "lang"
+    "(if (/= $value *inpdf-lang*) (progn (inpdf:read-tiles) (setq *inpdf-lang* $value) (inpdf:put \"lang\" *inpdf-lang*) (setq *inpdf-pos* (done_dialog 3))))")
+  (action_tile "pick" "(inpdf:read-tiles) (setq *inpdf-pos* (done_dialog 2))")
   (action_tile "accept" "(inpdf:read-tiles) (done_dialog 1)")
   (action_tile "cancel" "(done_dialog 0)")
 )
@@ -420,14 +502,15 @@
 (defun inpdf:pick-sample (/ e)
   (setq e t)
   (while e
-    (setq e (entsel "\nChon khung ten mau (Block hoac Polyline kin) <Enter de bo qua>: "))
+    (setq e (entsel (inpdf:t 'c-sample)))
     (cond
       ((null e))
       ((inpdf:frame-ent-p (car e))
        (setq *inpdf-sample* (inpdf:make-sample (car e)))
-       (princ (strcat "\nDa chon mau: " (inpdf:sample-text *inpdf-sample*)))
+       (princ (strcat (inpdf:t 'c-sampok) (car *inpdf-sample*) " "
+                      (if (= (car *inpdf-sample*) "BLOCK") (cadr *inpdf-sample*) (caddr *inpdf-sample*))))
        (setq e nil))
-      (t (princ "\nDoi tuong khong phai Block hoac Polyline kin, chon lai."))
+      (t (princ (inpdf:t 'c-bad)))
     )
   )
 )
@@ -442,17 +525,17 @@
 )
 
 (defun inpdf:pick-click (/ e res f)
-  (princ "\nBam chon lan luot tung khung theo thu tu in, Enter de ket thuc.")
+  (princ (inpdf:t 'c-click))
   (setq e t)
   (while e
-    (setq e (entsel (strcat "\nChon khung thu " (itoa (1+ (length res))) " <Enter ket thuc>: ")))
+    (setq e (entsel (strcat (inpdf:t 'c-clickn) (itoa (1+ (length res))) (inpdf:t 'c-clicke))))
     (cond
       ((null e))
       ((not (inpdf:frame-ent-p (car e)))
-       (princ "\nKhong phai Block/Polyline kin."))
+       (princ (inpdf:t 'c-bad)))
       ((setq f (inpdf:frame (car e) (getvar "CTAB")))
        (if (vl-member-if '(lambda (x) (inpdf:same-frame-p x f)) res)
-         (princ "\nKhung nay da duoc chon.")
+         (princ (inpdf:t 'c-dup))
          (progn (redraw (car e) 3) (setq *inpdf-hilite* (cons (car e) *inpdf-hilite*)
                                          res (cons f res))))
       )
@@ -473,7 +556,7 @@
          (if (null *inpdf-sample*) (inpdf:pick-sample))
          (if *inpdf-sample*
            (progn
-             (princ "\nQuet chon vung chua cac khung can in: ")
+             (princ (inpdf:t 'c-window))
              (setq ents (vl-remove-if-not
                           '(lambda (e) (inpdf:match-p e *inpdf-sample*))
                           (inpdf:ss->list (ssget (inpdf:filter *inpdf-sample*)))))
@@ -521,12 +604,12 @@
   (inpdf:ensure-pspace)
   (setq e t)
   (while e
-    (setq e (entsel "\nChon khung BIA (Block/Polyline kin) <Enter bo qua>: "))
+    (setq e (entsel (inpdf:t 'c-cover)))
     (cond
       ((null e))
       ((inpdf:frame-ent-p (car e))
        (setq f (inpdf:frame (car e) (getvar "CTAB")) e nil))
-      (t (princ "\nKhong phai Block/Polyline kin."))
+      (t (princ (inpdf:t 'c-bad)))
     )
   )
   f
@@ -666,16 +749,16 @@
   (setq *inpdf-hilite* nil)
 
   (cond
-    ((null frs) (princ "\nKhong tim thay khung nao de in."))
+    ((null frs) (princ (inpdf:t 'c-none)))
     (t
      (setq folder (inpdf:addslash (vl-string-trim " " *inpdf-folder*)))
      (if (= folder "") (setq folder (getvar "DWGPREFIX")))
      (if (not (inpdf:mkdirs folder))
-       (progn (alert (strcat "Không tạo được thư mục:\n" folder)) (exit)))
+       (progn (alert (strcat (inpdf:t 'mkdir) folder)) (exit)))
      (setq outpdf (strcat folder (inpdf:pdfname *inpdf-fname*))
            base   (vl-filename-base outpdf)
            n      (length frs))
-     (princ (strcat "\nTim thay " (itoa n) " khung. Dang tao thiet lap in..."))
+     (princ (strcat (inpdf:t 'c-found0) (itoa n) (inpdf:t 'c-found)))
 
      ;; tao page setup
      (setq i 0)
@@ -690,16 +773,15 @@
      (if (= *inpdf-merge* "1")
        (cond
          ((= (getvar "DWGTITLED") 0)
-          (alert "Bản vẽ chưa được lưu nên không thể gộp PDF.\nCác trang sẽ được in thành từng file riêng.")
+          (alert (inpdf:t 'unsaved))
          )
          ((and (findfile outpdf) (not (vl-file-delete outpdf)))
-          (alert (strcat "Không ghi đè được file (có thể đang mở):\n" outpdf
-                         "\nCác trang sẽ được in thành từng file riêng."))
+          (alert (strcat (inpdf:t 'locked) outpdf (inpdf:t 'locked2)))
          )
          (t
-          (princ (strcat "\nDang gop " (itoa n) " trang vao: " outpdf))
+          (princ (strcat (inpdf:t 'c-merging) outpdf))
           (setq ok (inpdf:publish (mapcar '(lambda (s) (list (car s) (cadr s))) setups) outpdf))
-          (if (not ok) (princ "\nGop PDF bang PUBLISH khong thanh cong, chuyen sang in tung trang."))
+          (if (not ok) (princ (inpdf:t 'c-mfail)))
          )
        )
      )
@@ -715,7 +797,7 @@
          (foreach s setups
            (setq i (1+ i))
            (setq pagefile (strcat pagedir base "_" (inpdf:pad i) ".pdf"))
-           (princ (strcat "\nIn trang " (itoa i) "/" (itoa n) "..."))
+           (princ (strcat (inpdf:t 'c-page) (itoa i) "/" (itoa n) "..."))
            (if (inpdf:plot-single (caddr s) (cadr s) pagefile)
              (setq okcount (1+ okcount)))
          )
@@ -730,10 +812,10 @@
      ;; ket qua
      (cond
        (ok
-        (princ (strcat "\nHOAN THANH: " (itoa n) " trang -> " outpdf))
+        (princ (strcat (inpdf:t 'c-done) (itoa n) (inpdf:t 'c-pages) outpdf))
         (if (= *inpdf-open* "1") (inpdf:open-file outpdf)))
        (okcount
-        (princ (strcat "\nHOAN THANH: " (itoa okcount) "/" (itoa n) " trang -> " pagedir))
+        (princ (strcat (inpdf:t 'c-done) (itoa okcount) "/" (itoa n) (inpdf:t 'c-pages) pagedir))
         (if (and (= *inpdf-open* "1") (> okcount 0)) (inpdf:open-file pagedir)))
      )
     )
@@ -744,13 +826,14 @@
 ;;; Lenh chinh
 ;;; ---------------------------------------------------------------------
 (defun c:INPDF (/ dcl id what olderr oldvars tmp)
-  (setq *inpdf-doc* (vla-get-ActiveDocument (vlax-get-acad-object)))
+  (setq *inpdf-doc* (vla-get-ActiveDocument (vlax-get-acad-object))
+        *inpdf-pos* nil)
   (setq oldvars (mapcar '(lambda (v) (cons v (getvar v)))
                         '("CMDECHO" "BACKGROUNDPLOT" "FILEDIA" "EXPERT")))
   (setq olderr *error*)
   (defun *error* (msg)
     (if (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*,*EXIT*"))
-      (princ (strcat "\nLoi: " msg)))
+      (princ (strcat (inpdf:t 'c-err) msg)))
     (foreach e *inpdf-hilite* (redraw e 4))
     (setq *inpdf-hilite* nil)
     (inpdf:restore-layouts)
@@ -772,7 +855,10 @@
     (progn
       (setq what 2)
       (while (>= what 2)
-        (if (not (new_dialog "inpdf" id)) (progn (alert "Lỗi nạp hộp thoại INPDF.") (exit)))
+        (if (not (if *inpdf-pos*
+                   (new_dialog (if (= *inpdf-lang* "en") "inpdf_en" "inpdf_vi") id "" *inpdf-pos*)
+                   (new_dialog (if (= *inpdf-lang* "en") "inpdf_en" "inpdf_vi") id)))
+          (progn (alert (inpdf:t 'dclerr)) (exit)))
         (inpdf:init-tiles)
         (setq what (start_dialog))
         (if (= what 2) (inpdf:pick-sample))
@@ -795,5 +881,7 @@
   (princ)
 )
 
-(princ "\nINPDF (ban khong gioi han) da nap. Go lenh INPDF de in PDF.")
+;; Thu muc font SHX do INSTALL_FONT.cmd ghi lai -> them vao Support path
+(inpdf:add-support (inpdf:get "fontdir_shx" nil))
+(princ "\nINPDF da nap / loaded. Go lenh / Type: INPDF")
 (princ)

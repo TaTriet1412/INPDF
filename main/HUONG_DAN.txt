@@ -1,37 +1,73 @@
-INPDF (BẢN VIẾT LẠI - KHÔNG GIỚI HẠN LƯỢT IN)
-=============================================
-Gồm 2 file, đặt CÙNG một thư mục:
-  - INPDF.lsp : chương trình (AutoLISP)
-  - INPDF.dcl : giao diện hộp thoại
+INPDF (BAN VIET LAI - KHONG GIOI HAN LUOT IN | TIENG VIET / ENGLISH)
+====================================================================
 
-Yêu cầu: AutoCAD 2010 trở lên (khuyên dùng 2021+ để hiển thị tiếng Việt có dấu).
+1. CAC FILE TRONG THU MUC main
+   - INPDF.lsp        : chuong trinh chinh (AutoLISP, bat buoc)
+   - INPDF.dcl        : giao dien hop thoai (dat cung thu muc voi INPDF.lsp, bat buoc)
+   - INSTALL_FONT.cmd : chay cai dat font tu 2 thu muc trong "FONT CAD HUY HIEU LEE"
+   - INSTALL_FONT.ps1 : script cai font (duoc INSTALL_FONT.cmd goi)
+   - HUONG_DAN.txt    : file huong dan nay
 
-1. NẠP CHƯƠNG TRÌNH
-   - Trong AutoCAD gõ APPLOAD -> chọn INPDF.lsp -> Load.
-   - Muốn tự nạp mỗi lần mở CAD: trong APPLOAD bấm "Contents..." (Startup Suite) -> Add -> INPDF.lsp.
-   - Nên thêm thư mục này vào Options > Files > Support File Search Path
-     (và Trusted Locations với CAD 2014+). Nếu không, lần đầu chạy chương trình
-     sẽ hỏi vị trí INPDF.dcl và tự thêm vào Support Path.
+   Yeu cau: AutoCAD ban day du tu 2010 tro len (khong ho tro AutoCAD LT).
 
-2. SỬ DỤNG: gõ lệnh INPDF
-   Mục 1 - Phạm vi in:
-     1. Quét chọn: chọn khung mẫu, rồi quét vùng chứa các khung cần in.
-     2. In toàn bộ khung giống khung mẫu trong tab hiện hành (Model hoặc Layout).
-     3. In toàn bộ khung giống khung mẫu trong TẤT CẢ Layout (theo thứ tự tab).
-     Khung mẫu: Block (nhận cả dynamic block theo tên gốc) hoặc Polyline kín
-     (khớp theo Layer + tỉ lệ cạnh).
-   Mục 2 - Máy in / khổ giấy / CTB / xoay giấy (tự động theo chiều khung).
-   Mục 3 - Thứ tự trang: theo hàng ngang hoặc cột dọc, hoặc bấm chuột lần lượt
-           từng khung (chỉ áp dụng cho chế độ 1).
-   Mục 4 - Bìa (chọn riêng 1 khung, đưa lên trang đầu), gộp 1 file PDF,
-           giữ lại file từng trang (lưu vào thư mục <TênFile>_TungTrang),
-           tự mở kết quả.
+2. SUA LOI FONT (CAI BO FONT HUY HIEU LEE)
+   - Giao dien INPDF.dcl va INPDF.lsp da duoc ma hoa chuan Unicode \U+XXXX
+     (file thuan ASCII) nen hien thi dung tieng Viet co dau tren moi ban AutoCAD.
+   - De ban ve va file PDF xuat ra khong bi loi font (font SHX, VNI, .VnTime...):
+     + Giu thu muc "FONT CAD HUY HIEU LEE" dat canh thu muc "main"
+       (gom 2 thu muc con:
+         "01. FONT TONG HOP_Huy Hieu Lee (window)"
+         "02. FONT CAD_Huy Hieu Lee").
+     + Dong tat ca cua so AutoCAD dang mo.
+     + Nhap dup INSTALL_FONT.cmd va bam Yes (quyen Administrator).
+     + Bo cai se tu dong:
+         1) Cai toan bo font Windows (.TTF/.FON) tu ca 2 thu muc vao C:\Windows\Fonts
+            (bo qua font da co san, khong ghi de font he thong).
+         2) Copy font CAD (.SHX/.PFB/.PFM) vao thu muc Fonts cua tat ca ban AutoCAD
+            dang cai tren may.
+         3) Luu duong dan thu muc "02. FONT CAD_Huy Hieu Lee" de INPDF.lsp tu dong
+            them vao Support File Search Path cua AutoCAD moi khi nap.
+     + Mo lai AutoCAD sau khi cai xong.
 
-3. GHI CHÚ KỸ THUẬT
-   - Gộp PDF dùng lệnh PUBLISH gốc của AutoCAD (file .dsd tạm trong TEMP),
-     bản vẽ cần được lưu ít nhất 1 lần (có tên file).
-   - Mỗi khung được tạo 1 Page Setup tạm tên INPDF_Pxxx, xóa ngay sau khi in.
-   - In từng trang dùng Plot.PlotToFile; thiết lập in của Layout được khôi phục lại.
-   - Nếu gộp không thành công, chương trình tự chuyển sang in từng file riêng.
-   - Cài đặt lần trước được lưu ở HKCU\Software\INPDF_FREE.
+3. NAP CHUONG TRINH VAO AUTOCAD
+   - Trong AutoCAD go APPLOAD -> chon INPDF.lsp -> bam Load.
+   - Muon tu nap moi lan mo CAD: trong APPLOAD bam "Contents..." (Startup Suite)
+     -> Add -> chon INPDF.lsp.
+   - Nen them thu muc main vao Options > Files > Support File Search Path
+     (va Trusted Locations voi AutoCAD 2014+). Neu chua them, lan dau chay lenh
+     chuong trinh se hoi vi tri INPDF.dcl va tu them thu muc vao Support Path.
 
+4. SU DUNG: go lenh INPDF
+   - Chuyen ngon ngu nhanh (Tieng Viet / English):
+     + Ngay dong dau tien cua hop thoai co muc "Ngon ngu / Language".
+     + Bam chon "Tieng Viet" hoac "English" -> giao dien chuyen ngay lap tuc,
+       giu nguyen cac tuy chon ban dang chon va tu nho cho lan mo sau.
+
+   - Muc 1 - Pham vi in / Plot range:
+     1. Quet chon khung in truc tiep tren ban ve.
+     2. In toan bo khung giong khung mau trong tab hien hanh (Model hoac Layout).
+     3. In toan bo khung giong khung mau trong TAT CA Layout (theo thu tu tab).
+     Khung mau co the la Block (nhan ca dynamic block theo ten goc) hoac
+     Polyline kin (khop theo Layer va ti le canh).
+
+   - Muc 2 - May in, kho giay va bang net:
+     Chon may in PDF (mac dinh DWG To PDF.pc3), kho giay, bang net CTB/STB,
+     va che do xoay kho giay (Tu dong xoay Ngang/Doc theo khung, Luon Ngang, Luon Doc).
+
+   - Muc 3 - Thu tu sap xep trang in:
+     Theo hang ngang (Trai-Phai, Tren-Duoi), theo cot doc (Tren-Duoi, Trai-Phai),
+     hoac chon lan luot tung khung theo thu tu bam chuot (ap dung cho che do 1).
+
+   - Muc 4 - Tuy chon xuat va gop PDF:
+     + In them bia (chon rieng 1 block/polyline, dua len trang dau PDF).
+     + Tu dong gop tat ca trang thanh 1 file PDF duy nhat.
+     + Giu lai cac file PDF tung trang sau khi gop (luu trong <TenFile>_TungTrang).
+     + Tu dong mo ket qua sau khi in xong.
+
+5. GHI CHU KY THUAT
+   - Gop PDF dung lenh PUBLISH goc cua AutoCAD (file .dsd tam trong TEMP),
+     ban ve can duoc luu it nhat 1 lan (co ten file).
+   - Moi khung duoc tao 1 Page Setup tam ten INPDF_Pxxx va xoa ngay sau khi in.
+   - Neu gop khong thanh cong, chuong trinh tu chuyen sang in tung file rieng.
+   - Cai dat lan truoc (ke ca ngon ngu va duong dan font SHX) duoc luu o:
+     HKCU\Software\INPDF_FREE.
