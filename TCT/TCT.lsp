@@ -200,11 +200,31 @@
 )
 
 ;;; ---------------------------------------------------------------------
-;;; Tinh he so DIMLFAC moi theo ti le scale (giu nguyen kieu mau DimStyle)
+;;; Tinh he so DIMLFAC moi & ep truc tiep LinearScaleFactor len tung Dim
+;;; (thang ca child DimStyle $0, giu nguyen 100% kieu mau DimStyle)
 ;;; ---------------------------------------------------------------------
 (defun tct:calc-lfac (oldlfac k / base)
   (setq base (if (and oldlfac (> oldlfac 0.0)) oldlfac 1.0))
   (/ base k)
+)
+
+(defun tct:apply-dim-lfac (prev lfac / e obj)
+  (setq e (if prev (entnext prev) (entlast)))
+  (while e
+    (if (= (cdr (assoc 0 (entget e))) "DIMENSION")
+      (progn
+        (setq obj (vlax-ename->vla-object e))
+        (if (vlax-property-available-p obj 'LinearScaleFactor t)
+          (progn
+            (vl-catch-all-apply 'vla-put-LinearScaleFactor (list obj lfac))
+            (vl-catch-all-apply 'vla-Update (list obj))
+            (entupd e)
+          )
+        )
+      )
+    )
+    (setq e (entnext e))
+  )
 )
 
 ;;; ---------------------------------------------------------------------
@@ -335,7 +355,7 @@
 ;;; Thuc thi trich chi tiet
 ;;; ---------------------------------------------------------------------
 (defun tct:run (/ k oldos oldlfac newlfac flt p1 p2 pc r pts ss basept clipent
-                  blk frameent ssmove lastent e dimcmd pt1 pt2 ssout folder outfile inspt)
+                  blk frameent ssmove lastent prevdim e dimcmd pt1 pt2 ssout folder outfile inspt)
   (setq k       (atof *tct-scale*)
         oldos   (getvar "OSMODE")
         oldlfac (getvar "DIMLFAC")
@@ -442,9 +462,12 @@
               (t
                (if (setq pt2 (getpoint pt1 (tct:t 'c-dim2)))
                  (progn
+                   (setq prevdim (entlast))
                    (princ (tct:t 'c-dimloc))
                    (command dimcmd pt1 pt2 pause)
                    (while (> (getvar "CMDACTIVE") 0) (command pause))
+                   ;; Ep truc tiep LinearScaleFactor = newlfac len doi tuong dim vua tao
+                   (tct:apply-dim-lfac prevdim newlfac)
                  )
                ))
             )
@@ -546,6 +569,59 @@
   (princ)
 )
 
-(princ "\nTCT (Trich Chi Tiet) da nap / loaded. Go lenh / Type: TCT")
+;;; ---------------------------------------------------------------------
+;;; Lenh phu: TCTD - Do dim bo sung theo ti le scale vua trich (giu nguyen DimStyle)
+;;; ---------------------------------------------------------------------
+(defun c:TCTD (/ olderr oldvars k kdef oldlfac newlfac dimcmd pt1 pt2 prevdim)
+  (setq oldvars (mapcar '(lambda (v) (cons v (getvar v))) '("CMDECHO" "DIMLFAC")))
+  (setq olderr *error*)
+  (defun *error* (msg)
+    (if (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*,*EXIT*"))
+      (princ (strcat "\nLoi: " msg)))
+    (foreach v oldvars (vl-catch-all-apply 'setvar (list (car v) (cdr v))))
+    (setq *error* olderr)
+    (princ)
+  )
+  (setvar "CMDECHO" 0)
+  (setq kdef (atof (tct:get "scale" "2")))
+  (if (<= kdef 0.0) (setq kdef 2.0))
+  (setq k (getreal (strcat "\nNhap he so Scale chi tiet <" (rtos kdef 2 4) ">: ")))
+  (if (null k) (setq k kdef))
+  (if (> k 0.0)
+    (progn
+      (setq oldlfac (getvar "DIMLFAC")
+            newlfac (tct:calc-lfac oldlfac k)
+            dimcmd  "_.DIMLINEAR")
+      (setvar "DIMLFAC" newlfac)
+      (princ (strcat "\n[TCTD] Giu nguyen DimStyle (" (getvar "DIMSTYLE")
+                     "), DIMLFAC = " (rtos newlfac 2 4)))
+      (setq pt1 t)
+      (while pt1
+        (initget "A L")
+        (setq pt1 (getpoint "\n[DIM] Chon diem 1 [A=Do xien / L=Do thang] <Enter ket thuc>: "))
+        (cond
+          ((null pt1) nil)
+          ((= pt1 "A") (setq dimcmd "_.DIMALIGNED") (princ "\n[DIM] Che do: DIMALIGNED"))
+          ((= pt1 "L") (setq dimcmd "_.DIMLINEAR")  (princ "\n[DIM] Che do: DIMLINEAR"))
+          (t
+           (if (setq pt2 (getpoint pt1 "\n[DIM] Chon diem 2: "))
+             (progn
+               (setq prevdim (entlast))
+               (princ "\n[DIM] Chon vi tri dat duong kich thuoc: ")
+               (command dimcmd pt1 pt2 pause)
+               (while (> (getvar "CMDACTIVE") 0) (command pause))
+               (tct:apply-dim-lfac prevdim newlfac)
+             )
+           ))
+        )
+      )
+    )
+  )
+  (foreach v oldvars (vl-catch-all-apply 'setvar (list (car v) (cdr v))))
+  (setq *error* olderr)
+  (princ)
+)
+
+(princ "\nTCT (Trich Chi Tiet) da nap / loaded. Go lenh / Type: TCT (hoac TCTD de do dim theo ti le)")
 (princ)
 

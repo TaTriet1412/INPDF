@@ -49,7 +49,12 @@ TCT - TRICH CHI TIET AUTOCAD (TIENG VIET / ENGLISH)
          va giu nguyen chi tiet tren ban ve hien tai.
        + Ten file tu tang so cho lan trich tiep theo (ChiTiet_01.dwg -> ChiTiet_02.dwg).
 
-4. GHI CHU
+4. LENH PHU: TCTD
+   - Dung khi muon do bo sung dim cho chi tiet da scale sau khi da thoat lenh TCT.
+   - Go TCTD -> nhan Enter de dung lai he so scale vua trich (hoac nhap k moi)
+     -> do thang/xien giu nguyen DimStyle hien tai va hien dung kich thuoc that.
+
+5. GHI CHU
    - Toan bo lenh duoc gom vao 1 buoc Undo (Ctrl+Z 1 lan la hoan tac het).
    - Osnap tu dong tat khi tao/cat/scale de khong bi lech va tu bat lai khi dat diem/do dim.
    - Cai dat duoc luu tai HKCU\Software\TCT_FREE.
