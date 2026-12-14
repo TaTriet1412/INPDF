@@ -43,12 +43,13 @@ tct_vi : dialog {
 
   : boxed_column {
     label = "3. Dim theo t\U+1EC9 l\U+1EC7 sau khi tr\U+00EDch chi ti\U+1EBFt";
-    : radio_row {
+    : radio_column {
       key = "usedim";
-      : radio_button { key = "dim_yes"; label = "C\U+00F3 (x\U+00F3a dim c\U+0169 trong chi ti\U+1EBFt & dim l\U+1EA1i theo t\U+1EC9 l\U+1EC7)"; }
-      : radio_button { key = "dim_no";  label = "Kh\U+00F4ng"; }
+      : radio_button { key = "dim_redim"; label = "1. X\U+00F3a dim c\U+0169 v\U+00E0 dim l\U+1EA1i theo t\U+1EC9 l\U+1EC7 (1/k)"; }
+      : radio_button { key = "dim_clean"; label = "2. X\U+00F3a to\U+00E0n b\U+1ED9 dim v\U+00E0 text trong chi ti\U+1EBFt"; }
+      : radio_button { key = "dim_keep";  label = "3. Gi\U+1EEF l\U+1EA1i to\U+00E0n b\U+1ED9 nh\U+1EEFng g\U+00EC trong khu v\U+1EF1c tr\U+00EDch"; }
     }
-    : text { key = "diminfo"; label = "Gi\U+1EEF nguy\U+00EAn ki\U+1EC3u m\U+1EABu Dim hi\U+1EC7n t\U+1EA1i, ch\U+1EC9 \U+0111\U+1ED5i gi\U+00E1 tr\U+1ECB \U+0111o theo t\U+1EC9 l\U+1EC7 1/k."; }
+    : text { key = "diminfo"; label = "Ch\U+1EBF \U+0111\U+1ED9 1 gi\U+1EEF nguy\U+00EAn ki\U+1EC3u m\U+1EABu Dim hi\U+1EC7n t\U+1EA1i, ch\U+1EC9 \U+0111\U+1ED5i gi\U+00E1 tr\U+1ECB \U+0111o theo t\U+1EC9 l\U+1EC7 1/k."; }
   }
 
   : boxed_column {
@@ -116,12 +117,13 @@ tct_en : dialog {
 
   : boxed_column {
     label = "3. Scale-adjusted dimensioning after extraction";
-    : radio_row {
+    : radio_column {
       key = "usedim";
-      : radio_button { key = "dim_yes"; label = "Yes (remove old dims in detail & re-dim by scale)"; }
-      : radio_button { key = "dim_no";  label = "No"; }
+      : radio_button { key = "dim_redim"; label = "1. Remove old dims and re-dim by scale (1/k)"; }
+      : radio_button { key = "dim_clean"; label = "2. Remove all dims and text in the extracted detail"; }
+      : radio_button { key = "dim_keep";  label = "3. Keep everything inside the selected region"; }
     }
-    : text { key = "diminfo"; label = "Keeps current DimStyle unchanged, only adjusts dim values by 1/k."; }
+    : text { key = "diminfo"; label = "Mode 1 keeps current DimStyle unchanged, only adjusts dim values by 1/k."; }
   }
 
   : boxed_column {

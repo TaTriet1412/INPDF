@@ -241,8 +241,15 @@
         *tct-shape*  (tct:get "shape"  "rect")
         *tct-border* (tct:get "border" "1")
         *tct-scale*  (tct:get "scale"  "2")
-        *tct-usedim* (tct:get "usedim" "dim_yes")
+        *tct-usedim* (tct:get "usedim" "dim_redim")
         *tct-export* (tct:get "export" "1")
+  )
+  ;; Tuong thich nguoc voi cai dat cu (dim_yes / dim_no)
+  (cond
+    ((= *tct-usedim* "dim_yes") (setq *tct-usedim* "dim_redim"))
+    ((= *tct-usedim* "dim_no")  (setq *tct-usedim* "dim_keep"))
+    ((not (member *tct-usedim* '("dim_redim" "dim_clean" "dim_keep")))
+     (setq *tct-usedim* "dim_redim"))
   )
   (setq curdwg (strcat (getvar "DWGPREFIX") (getvar "DWGNAME")))
   (if (/= *tct-lastdwg* curdwg)
@@ -359,10 +366,16 @@
   (setq k       (atof *tct-scale*)
         oldos   (getvar "OSMODE")
         oldlfac (getvar "DIMLFAC")
-        ;; Neu bat Dim lai: loai bo cac DIMENSION cu ra khoi chi tiet duoc trich
-        flt     (if (= *tct-usedim* "dim_yes")
-                  '((-4 . "<NOT") (0 . "DIMENSION") (-4 . "NOT>"))
-                  nil))
+        ;; Loc doi tuong theo che do Muc 3:
+        ;;   dim_redim : bo DIMENSION cu de dim lai theo ti le
+        ;;   dim_clean : bo toan bo DIMENSION va TEXT/MTEXT trong chi tiet
+        ;;   dim_keep  : giu lai toan bo doi tuong trong vung quet
+        flt     (cond
+                  ((= *tct-usedim* "dim_redim")
+                   '((-4 . "<NOT") (0 . "DIMENSION") (-4 . "NOT>")))
+                  ((= *tct-usedim* "dim_clean")
+                   '((-4 . "<NOT") (0 . "DIMENSION,TEXT,MTEXT") (-4 . "NOT>")))
+                  (t nil)))
 
   ;; 1. Chon vung can trich theo bien dang
   (if (= *tct-shape* "circle")
@@ -438,8 +451,8 @@
       (setq ssout (ssadd blk))
       (if frameent (ssadd frameent ssout))
 
-      ;; 5. Dim lai theo ti le (giu nguyen DimStyle hien tai, chi doi DIMLFAC = base / k)
-      (if (= *tct-usedim* "dim_yes")
+      ;; 5. Dim lai theo ti le (chi chay khi chon Muc 3 -> lua chon 1: dim_redim)
+      (if (= *tct-usedim* "dim_redim")
         (progn
           (setq newlfac (tct:calc-lfac oldlfac k)
                 dimcmd  "_.DIMLINEAR")
